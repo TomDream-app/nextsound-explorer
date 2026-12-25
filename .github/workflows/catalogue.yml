@@ -1,0 +1,30 @@
+name: Refresh catalogue statistics
+on:
+  workflow_dispatch:
+  # Enable only after permission is clarified:
+  # schedule:
+  #   - cron: '17 7,11,15,21 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: catalogue-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: vars.NEXTSOUND_COLLECTION_APPROVED == 'yes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Collect and validate
+        run: python3 scripts/refresh_catalogue.py
+      - name: Publish aggregate only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/catalogue.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh catalogue statistics'
+          git push
