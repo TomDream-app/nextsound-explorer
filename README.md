@@ -1,10 +1,49 @@
 # NEXT SOUND Explorer
-Static distribution site by Tom Men. Navigator 1.4 unchanged from the tested release.
 
-## Local preview
-Run `python3 -m http.server 8000` in this directory and open http://localhost:8000. Drag the install link to the bookmarks bar, then test on the official Explore page.
+Independent community tools for the NEXT SOUND AI Music Awards, by Tom Men.
 
-## GitHub Pages
-Create a public repository named `nextsound-explorer`, upload the files in this directory to its root, then enable Settings > Pages > Deploy from a branch > main / (root). Use the URL GitHub reports.
+**[Open NEXT SOUND Explorer](https://tomdream-app.github.io/nextsound-explorer/)**
 
-No data collection or analytics are included. No license has been selected yet. Confirm license and organizer permissions before any future automated collection or redistribution.
+## Page Navigator — v1.4
+
+Discover music beyond page one.
+
+Jump directly to any catalogue page without leaving the official website or interrupting its music player.
+
+### Installation
+
+1. Open the public Explorer website.
+2. Drag Install Navigator into your bookmarks bar.
+3. Open NEXT SOUND Explore.
+4. Click the bookmark and select a page.
+
+Tested on Firefox and Chrome/Chromium.
+
+## Transparency
+
+- No browser extension required.
+- No independent network requests.
+- No vote automation or ranking manipulation.
+- No browsing history stored.
+
+The Navigator relies on the website's internal React pagination and may stop working after site updates.
+
+## Roadmap
+
+- Page Navigator: released.
+- Catalogue Explorer: planned.
+- Catalogue statistics: planned.
+
+## Local development
+
+Run:
+
+    python3 -m http.server 8000 --bind 127.0.0.1
+
+Open http://localhost:8000.
+
+## Independence
+
+Created by Tom Men.
+
+Unofficial community project. Not affiliated with or endorsed by NEXT SOUND Awards.
