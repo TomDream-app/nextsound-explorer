@@ -1,30 +1,77 @@
-name: Refresh catalogue statistics
+name: Deploy NEXT SOUND Explorer
+
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-  # Enable only after permission is clarified:
+    inputs:
+      refresh:
+        description: Refresh catalogue before deployment
+        type: boolean
+        default: false
+  # Enable after collection permission is clarified:
   # schedule:
   #   - cron: '17 7,11,15,21 * * *'
+
 permissions:
   contents: read
+
 concurrency:
-  group: catalogue-refresh
+  group: nextsound-pages
   cancel-in-progress: false
+
 jobs:
-  refresh:
-    if: vars.NEXTSOUND_COLLECTION_APPROVED == 'yes' && github.ref == 'refs/heads/main'
+  build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v4
+
+      - name: Check collection permission
+        if: github.event_name == 'schedule' || inputs.refresh == true
+        env:
+          APPROVED: ${{ vars.NEXTSOUND_COLLECTION_APPROVED }}
+        run: test "$APPROVED" = "yes"
+
       - name: Collect and validate
+        if: github.event_name == 'schedule' || inputs.refresh == true
         run: python3 scripts/refresh_catalogue.py
-      - name: Publish aggregate only
+
+      - name: Save validated statistics
+        if: github.event_name == 'schedule' || inputs.refresh == true
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- data/catalogue.json
-          git diff --cached --quiet && exit 0
-          git commit -m 'Refresh catalogue statistics'
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh catalogue statistics'
+            git push
+          fi
+
+      - name: Prepare public files
+        run: |
+          mkdir -p _site/data
+          cp index.html style.css navigator.js bookmarklet.txt _site/
+          cp catalogue.html catalogue.css catalogue.js _site/
+          cp data/catalogue.json _site/data/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
