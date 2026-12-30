@@ -1,38 +1,20 @@
 # NEXT SOUND Explorer
 
-Independent community tools for the NEXT SOUND AI Music Awards, by Tom Men.
+Independent community project for the NEXT SOUND AI Music Awards, by Tom Men.
 
 **[Open NEXT SOUND Explorer](https://tomdream-app.github.io/nextsound-explorer/)**
 
-## Page Navigator — v1.4
+## Status — 30 December 2026
 
-Discover music beyond page one.
+- **Page Navigator v1.4: paused.** The official site's catalogue navigation has changed and direct page jumps no longer work reliably. Use the official Explore page instead.
+- **Catalogue statistics: historical.** The aggregate snapshot is retained with a visible date. New collection is paused pending clarification.
+- **Local archive viewer: in development.** Designed to use existing local snapshots without requesting new listings or publishing individual catalogue records.
 
-Jump directly to any catalogue page without leaving the official website or interrupting its music player.
-
-### Installation
-
-1. Open the public Explorer website.
-2. Drag Install Navigator into your bookmarks bar.
-3. Open NEXT SOUND Explore.
-4. Click the bookmark and select a page.
-
-Tested on Firefox and Chrome/Chromium.
+The original navigator source remains in this repository for historical reference. It is not a supported installation.
 
 ## Transparency
 
-- No browser extension required.
-- No independent network requests.
-- No vote automation or ranking manipulation.
-- No browsing history stored.
-
-The Navigator relies on the website's internal React pagination and may stop working after site updates.
-
-## Roadmap
-
-- Page Navigator: released.
-- Catalogue Explorer: planned.
-- Catalogue statistics: planned.
+This independent project does not automate votes, download audio, or claim to represent NEXT SOUND. No individual track index is published on the Explorer site. Aggregate statistics are historical, not live.
 
 ## Local development
 
@@ -44,6 +26,5 @@ Open http://localhost:8000.
 
 ## Independence
 
-Created by Tom Men.
+Created by Tom Men. Not affiliated with or endorsed by NEXT SOUND Awards.
 
-Unofficial community project. Not affiliated with or endorsed by NEXT SOUND Awards.
